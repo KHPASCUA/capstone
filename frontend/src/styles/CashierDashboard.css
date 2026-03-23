@@ -1,0 +1,72 @@
+/* Default (light mode) */
+.cashier-dashboard {
+  background: #f9f9f9;
+  color: #333;
+  min-height: 100vh;
+}
+
+.dashboard-header {
+  background: #ffffff;
+  border-bottom: 1px solid #ddd;
+  padding: 10px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.dashboard-nav ul li.active {
+  background: #2196f3;
+  color: #fff;
+}
+
+/* Dark mode overrides */
+body.dark-mode .cashier-dashboard {
+  background: #121212;
+  color: #e0e0e0;
+}
+
+body.dark-mode .cashier-dashboard .dashboard-header {
+  background: #1e1e1e;
+  border-bottom: 1px solid #333;
+}
+
+body.dark-mode .cashier-dashboard .dashboard-nav ul {
+  background: #1e1e1e;
+}
+
+body.dark-mode .cashier-dashboard .dashboard-nav ul li {
+  color: #ccc;
+}
+
+body.dark-mode .cashier-dashboard .dashboard-nav ul li.active {
+  background: #4caf50;
+  color: #fff;
+}
+
+body.dark-mode .cashier-dashboard .toggle-btn {
+  background: #333;
+  color: #fff;
+}
+
+body.dark-mode .cashier-dashboard .logout-btn {
+  background: #f44336;
+  color: #fff;
+}
+
+/* POS dark mode overrides */
+body.dark-mode .cashier-dashboard .pos-section {
+  background: #121212;
+  color: #eee;
+}
+
+body.dark-mode .cashier-dashboard .product-card {
+  background: #1e1e1e !important;
+  border: 1px solid #333 !important;
+  color: #eee !important;
+}
+
+body.dark-mode .cashier-dashboard .order-summary {
+  background: #1e1e1e !important;
+  border: 1px solid #333 !important;
+  color: #eee !important;
+}

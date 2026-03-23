@@ -1,0 +1,78 @@
+.form-section {
+  margin-bottom: 20px;
+  padding: 20px;
+  background: #f8fbfe;
+  border: 1px solid #d8e5ef;
+  border-radius: 14px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.form-grid input,
+.form-grid select,
+.form-grid textarea {
+  padding: 10px 12px;
+  border: 1px solid #c2d3e0;
+  border-radius: 10px;
+  background: #fff;
+  box-sizing: border-box;
+}
+
+.create-btn {
+  grid-column: span 3;
+  padding: 12px;
+  background: #4caf50;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.create-btn:hover {
+  background: #45a049;
+}
+
+.table-section table {
+  width: 100%;
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+.table-section th,
+.table-section td {
+  border: 1px solid #d8e3ec;
+  padding: 8px 10px;
+  vertical-align: middle;
+}
+
+.table-section th {
+  background: #eef5fb;
+}
+
+.table-section tr:nth-child(even) {
+  background: #fafcff;
+}
+
+@media (max-width: 900px) {
+  .form-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .create-btn {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 640px) {
+  .form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .create-btn {
+    grid-column: span 1;
+  }
+}

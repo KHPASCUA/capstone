@@ -1,0 +1,116 @@
+/* Section spacing */
+.dashboard-section {
+  margin: 20px;
+}
+
+/* Table styling */
+.table-wrapper {
+  margin-top: 15px;
+  overflow-x: auto;
+}
+
+.table-wrapper table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table-wrapper th,
+.table-wrapper td {
+  border: 1px solid #ddd;
+  padding: 8px;
+  text-align: center;
+}
+
+.table-wrapper th {
+  background-color: #f4f4f4;
+  font-weight: bold;
+}
+
+/* Action buttons */
+.action-btn {
+  margin: 0 5px;
+  padding: 6px 10px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.view-btn {
+  background-color: #17a2b8;
+  color: white;
+}
+
+.view-btn:hover {
+  background-color: #138496;
+}
+
+.edit-btn {
+  background-color: #ffc107;
+  color: #333;
+}
+
+.edit-btn:hover {
+  background-color: #e0a800;
+}
+
+.delete-btn {
+  background-color: #dc3545;
+  color: white;
+}
+
+.delete-btn:hover {
+  background-color: #c82333;
+}
+
+/* Modal styling */
+.modal {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-content {
+  background: white;
+  padding: 20px;
+  border-radius: 6px;
+  width: 80%;
+  max-width: 600px;
+}
+
+.close-btn {
+  background-color: #6c757d;
+  color: white;
+  border: none;
+  padding: 6px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.close-btn:hover {
+  background-color: #5a6268;
+}
+
+.profile-pet-list {
+  display: grid;
+  gap: 12px;
+  margin: 14px 0 18px;
+}
+
+.pet-profile-card {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #f8fbfe;
+  border: 1px solid #d9e5ef;
+}
+
+.pet-profile-card p {
+  margin: 0 0 8px;
+}
+
+.pet-profile-card p:last-child {
+  margin-bottom: 0;
+}

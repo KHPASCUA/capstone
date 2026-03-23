@@ -1,0 +1,92 @@
+.create-user-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.section-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.section-header-meta {
+  display: flex;
+  align-items: center;
+}
+
+.summary-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: #eef5fb;
+  color: #24435b;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.user-filters {
+  display: grid;
+  grid-template-columns: minmax(220px, 1.4fr) repeat(2, minmax(160px, 0.8fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.form-group label {
+  font-weight: bold;
+}
+
+.role-pill,
+.status-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.role-pill {
+  background: #edf5fd;
+  color: #27516e;
+}
+
+.status-pill.active,
+.status-pill.confirmed,
+.status-pill.completed {
+  background: #e6f5ea;
+  color: #25643a;
+}
+
+.status-pill.inactive,
+.status-pill.cancelled {
+  background: #fdecee;
+  color: #a03a4f;
+}
+
+.status-pill.pending {
+  background: #fff7df;
+  color: #8b6412;
+}
+
+.create-btn {
+  background: #4caf50;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+@media (max-width: 700px) {
+  .section-header-row {
+    flex-direction: column;
+  }
+
+  .user-filters {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,135 @@
+.admin-overview-section .section-header-row {
+  align-items: center;
+  margin-bottom: 22px;
+}
+
+.overview-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.overview-card,
+.overview-panel {
+  background: #f8fbfd;
+  border: 1px solid #d7e4ee;
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.overview-card-primary {
+  background: linear-gradient(135deg, #eef7ff 0%, #f7fbff 100%);
+}
+
+.overview-label {
+  display: block;
+  margin-bottom: 8px;
+  color: #60788f;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.overview-card strong {
+  display: block;
+  font-size: 1.65rem;
+  color: #17324a;
+  margin-bottom: 8px;
+}
+
+.overview-card p,
+.overview-panel p {
+  margin: 0;
+  color: #5f7285;
+  line-height: 1.5;
+}
+
+.overview-panels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.overview-panel h4 {
+  margin: 0 0 14px;
+}
+
+.overview-stat-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.overview-stat-list div {
+  padding: 14px 16px;
+  background: #fff;
+  border: 1px solid #dce7ef;
+  border-radius: 12px;
+}
+
+.overview-stat-list span {
+  display: block;
+  color: #5f7285;
+  margin-bottom: 6px;
+}
+
+.overview-stat-list strong {
+  color: #17324a;
+  font-size: 1.15rem;
+}
+
+.overview-alert-list {
+  margin: 0;
+  padding-left: 18px;
+  color: #334b61;
+  line-height: 1.7;
+}
+
+.overview-table {
+  margin-top: 0;
+}
+
+body.dark-mode .overview-card,
+body.dark-mode .overview-panel,
+body.dark-mode .overview-stat-list div {
+  background: #20272d;
+  border-color: #43505b;
+}
+
+body.dark-mode .overview-card-primary {
+  background: linear-gradient(135deg, #283946 0%, #212a31 100%);
+}
+
+body.dark-mode .overview-card strong,
+body.dark-mode .overview-panel h4,
+body.dark-mode .overview-stat-list strong {
+  color: #f1f5f8;
+}
+
+body.dark-mode .overview-card p,
+body.dark-mode .overview-panel p,
+body.dark-mode .overview-label,
+body.dark-mode .overview-stat-list span,
+body.dark-mode .overview-alert-list {
+  color: #d0dbe4;
+}
+
+@media (max-width: 1100px) {
+  .overview-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .overview-panels {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .overview-grid,
+  .overview-stat-list {
+    grid-template-columns: 1fr;
+  }
+}
