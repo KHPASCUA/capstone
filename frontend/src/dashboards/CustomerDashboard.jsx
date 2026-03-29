@@ -1,8 +1,11 @@
-import React, { useState, useEffect, useContext } from "react";
+import React, { useState, useContext } from "react";
+import { useNavigate } from "react-router-dom";
 import "./CustomerDashboard.css";
 import "../styles/DashboardTheme.css";
-import { useNavigate } from "react-router-dom";
+import "../styles/DarkModeTheme.css";
 import { LoginContext } from "../context/LoginContext";
+import { useDarkMode } from "../context/DarkModeContext";
+import DarkModeToggle from "../components/DarkModeToggle";
 
 // Import tab components
 import UserInfoTab from "./customerTabs/UserInfoTab";
@@ -14,16 +17,11 @@ import ChatBotTab from "./customerTabs/ChatBotTab";
 
 function CustomerDashboard() {
   const { currentUser, logout } = useContext(LoginContext);
+  const { darkMode, toggleDarkMode } = useDarkMode();
   const [activeTab, setActiveTab] = useState("User Info");
-  const [darkMode, setDarkMode] = useState(() => localStorage.getItem("darkMode") === "true");
   const navigate = useNavigate();
 
-  useEffect(() => {
-    document.body.classList.toggle("dark-mode", darkMode);
-    localStorage.setItem("darkMode", darkMode);
-  }, [darkMode]);
-
-  // ✅ Logout function
+  // Logout function
   const handleLogout = () => {
     logout();
     navigate("/login");
@@ -34,13 +32,13 @@ function CustomerDashboard() {
       <header className="dashboard-header">
         <h2>Pawesome Retreat Inc. Customer Portal</h2>
         <div className="header-actions">
+          <DarkModeToggle darkMode={darkMode} onToggle={toggleDarkMode} />
           <span className="user-info">
             {currentUser?.name || "Customer User"} ({currentUser?.role || "Customer"})
           </span>
-          <button className="toggle-btn" onClick={() => setDarkMode(!darkMode)}>
-            {darkMode ? "Light Mode" : "Dark Mode"}
+          <button className="logout-btn" onClick={handleLogout}>
+            Logout
           </button>
-          <button className="logout-btn" onClick={handleLogout}>Logout</button>
         </div>
       </header>
 

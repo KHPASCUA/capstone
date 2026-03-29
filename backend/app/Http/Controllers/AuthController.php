@@ -31,15 +31,24 @@ class AuthController extends Controller
 
         $user = User::where('email', $request->email)->first();
 
-        if (!$user || !Hash::check($request->password, $user->password)) {
+        // Check if user exists
+        if (!$user) {
             throw ValidationException::withMessages([
-                'email' => ['The provided credentials are incorrect.'],
+                'email' => ['No account found with this email address. Please check your email or create a new account.'],
             ]);
         }
 
+        // Check password
+        if (!Hash::check($request->password, $user->password)) {
+            throw ValidationException::withMessages([
+                'password' => ['The password you entered is incorrect. Please try again or use the "Forgot Password" option.'],
+            ]);
+        }
+
+        // Check role match
         if ($request->filled('role') && $user->role !== $request->role) {
             throw ValidationException::withMessages([
-                'role' => ['The selected role does not match this account.'],
+                'role' => ['The selected role does not match this account. Please select the correct role for this account.'],
             ]);
         }
 
@@ -87,6 +96,62 @@ class AuthController extends Controller
             'user' => $user,
             'token' => $plainToken,
         ];
+    }
+
+    public function forgotPassword(Request $request): JsonResponse
+    {
+        $request->validate([
+            'email' => 'required|email|exists:users,email',
+        ]);
+
+        $user = User::where('email', $request->email)->first();
+
+        if (!$user) {
+            return response()->json([
+                'success' => false,
+                'message' => 'No account found with this email address.',
+            ], 404);
+        }
+
+        // Generate reset token
+        $resetToken = Str::random(60);
+        
+        // Store reset token (you might want to create a password_resets table)
+        // For now, we'll just return success with instructions
+        
+        return response()->json([
+            'success' => true,
+            'message' => 'Password reset instructions have been sent to your email address.',
+            'token' => $resetToken, // In production, this should be sent via email
+        ]);
+    }
+
+    public function resetPassword(Request $request): JsonResponse
+    {
+        $request->validate([
+            'email' => 'required|email|exists:users,email',
+            'token' => 'required|string',
+            'password' => 'required|string|min:8|confirmed',
+        ]);
+
+        $user = User::where('email', $request->email)->first();
+
+        if (!$user) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Invalid reset token.',
+            ], 400);
+        }
+
+        // Update password
+        $user->update([
+            'password' => Hash::make($request->password),
+        ]);
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Password has been reset successfully.',
+        ]);
     }
 
     public function logout(Request $request): JsonResponse

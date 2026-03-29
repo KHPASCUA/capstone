@@ -1,0 +1,340 @@
+/* Receipt History Component Styles */
+.receipt-history-container {
+  background: var(--bg-secondary);
+  border-radius: 16px;
+  padding: 32px;
+  border: 1px solid var(--border-primary);
+  box-shadow: var(--shadow-primary);
+}
+
+.receipt-history-header h3 {
+  color: var(--text-header);
+  font-size: 1.5rem;
+  margin-bottom: 8px;
+}
+
+.receipt-history-header p {
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+}
+
+/* Receipt Table */
+.receipt-table-container {
+  overflow-x: auto;
+  border-radius: 12px;
+  border: 1px solid var(--border-primary);
+  background: var(--bg-input);
+}
+
+.receipt-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--bg-input);
+}
+
+.receipt-table th,
+.receipt-table td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--border-primary);
+}
+
+.receipt-table th {
+  background: var(--bg-tertiary);
+  color: var(--text-table-header);
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.receipt-table tbody tr:hover {
+  background: var(--bg-hover);
+}
+
+.receipt-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* View Receipt Button */
+.view-receipt-btn {
+  background: var(--accent-secondary);
+  color: var(--text-inverse);
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.view-receipt-btn:hover {
+  background: var(--accent-secondary);
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+/* Empty State */
+.empty-receipts {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-secondary);
+  font-size: 1.1rem;
+}
+
+.empty-receipts p {
+  margin: 0;
+}
+
+/* Receipt Detail View */
+.receipt-detail-container {
+  background: var(--bg-secondary);
+  border-radius: 16px;
+  padding: 32px;
+  border: 1px solid var(--border-primary);
+  box-shadow: var(--shadow-primary);
+}
+
+.receipt-detail-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--border-primary);
+}
+
+.back-btn {
+  background: var(--bg-button-secondary);
+  color: var(--text-inverse);
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.back-btn:hover {
+  background: var(--accent-secondary);
+  transform: translateY(-1px);
+}
+
+.receipt-detail-header h3 {
+  color: var(--text-header);
+  font-size: 1.3rem;
+  margin: 0;
+}
+
+/* Receipt Box Styling */
+.receipt-box {
+  background: var(--bg-input);
+  border: 1px solid var(--border-primary);
+  border-radius: 12px;
+  padding: 32px;
+  max-width: 600px;
+  margin: 0 auto;
+  text-align: center;
+  position: relative;
+}
+
+.receipt-box::before {
+  content: '';
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  right: 20px;
+  height: 2px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--border-primary),
+    var(--border-primary) 2px,
+    transparent 2px,
+    transparent 8px
+  );
+}
+
+.receipt-box h3 {
+  color: var(--text-header);
+  font-size: 1.4rem;
+  margin: 20px 0 16px;
+  font-weight: 600;
+}
+
+.receipt-box p {
+  color: var(--text-primary);
+  margin: 8px 0;
+  font-size: 0.95rem;
+}
+
+.receipt-box strong {
+  color: var(--text-header);
+}
+
+/* Receipt Items */
+.receipt-items {
+  margin: 24px 0;
+  text-align: left;
+}
+
+.receipt-items h4 {
+  color: var(--text-header);
+  font-size: 1.1rem;
+  margin-bottom: 12px;
+  text-align: center;
+  border-bottom: 1px dashed var(--border-primary);
+  padding-bottom: 8px;
+}
+
+.receipt-items ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.receipt-items li {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border-secondary);
+  color: var(--text-primary);
+  font-size: 0.9rem;
+}
+
+.receipt-items li:last-child {
+  border-bottom: none;
+}
+
+/* Totals Section */
+.totals {
+  margin: 24px 0;
+  padding: 16px;
+  background: var(--bg-tertiary);
+  border-radius: 8px;
+  border: 1px solid var(--border-primary);
+}
+
+.totals p {
+  margin: 8px 0;
+  color: var(--text-primary);
+  font-size: 0.95rem;
+}
+
+.totals p:last-child {
+  font-size: 1.1rem;
+  color: var(--accent-secondary);
+  border-top: 1px solid var(--border-primary);
+  padding-top: 8px;
+  margin-top: 12px;
+}
+
+/* Receipt Footer */
+.receipt-footer {
+  margin: 24px 0;
+  padding: 16px;
+  background: var(--bg-tertiary);
+  border-radius: 8px;
+  border: 1px dashed var(--border-primary);
+}
+
+.receipt-footer p {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  margin: 0;
+}
+
+/* Receipt Actions */
+.receipt-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 24px;
+}
+
+.print-btn,
+.email-btn {
+  background: var(--accent-secondary);
+  color: var(--text-inverse);
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.print-btn:hover,
+.email-btn:hover {
+  background: var(--accent-secondary);
+  opacity: 0.9;
+  transform: translateY(-2px);
+}
+
+.email-btn {
+  background: var(--bg-button-primary);
+}
+
+.email-btn:hover {
+  background: var(--accent-warning);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .receipt-history-container,
+  .receipt-detail-container {
+    padding: 20px;
+  }
+  
+  .receipt-table-container {
+    font-size: 0.85rem;
+  }
+  
+  .receipt-table th,
+  .receipt-table td {
+    padding: 8px 12px;
+  }
+  
+  .receipt-detail-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  
+  .receipt-box {
+    padding: 20px;
+  }
+  
+  .receipt-actions {
+    flex-direction: column;
+  }
+  
+  .print-btn,
+  .email-btn {
+    width: 100%;
+  }
+}
+
+/* Dark Mode Adjustments */
+body.dark-mode .receipt-box {
+  background: var(--bg-input);
+  border-color: var(--border-primary);
+}
+
+body.dark-mode .receipt-box::before {
+  background: repeating-linear-gradient(
+    90deg,
+    var(--border-primary),
+    var(--border-primary) 2px,
+    transparent 2px,
+    transparent 8px
+  );
+}
+
+body.dark-mode .totals {
+  background: var(--bg-tertiary);
+  border-color: var(--border-primary);
+}
+
+body.dark-mode .receipt-footer {
+  background: var(--bg-tertiary);
+  border-color: var(--border-primary);
+}

@@ -1,0 +1,7 @@
+/* Cashier Dashboard Specific Styles */
+.cashier-dashboard {
+  /* Additional styles specific to cashier dashboard */
+  min-height: 100vh;
+}
+
+/* Inherit all dashboard theme styles from DashboardTheme.css and DarkModeTheme.css */

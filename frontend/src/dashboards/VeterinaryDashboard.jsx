@@ -1,25 +1,23 @@
-import React, { useContext, useEffect, useState } from "react";
+import React, { useContext, useState } from "react";
 import "./VeterinaryDashboard.css";
 import "../styles/DashboardTheme.css";
+import "../styles/DarkModeTheme.css";
+import "../styles/MedicalHistoryTab.css";
+import "../styles/VetReportsTab.css";
 import { useNavigate } from "react-router-dom";
 import { LoginContext } from "../context/LoginContext";
+import { useDarkMode } from "../context/DarkModeContext";
 import AppointmentsTab from "../components/veterinary/AppointmentsTab";
 import MedicalHistoryTab from "../components/veterinary/MedicalHistoryTab";
 import CustomerProfilesTab from "../components/veterinary/CustomerProfilesTab";
 import ReportsTab from "../components/veterinary/ReportsTab";
+import DarkModeToggle from "../components/DarkModeToggle";
 
 export default function VeterinaryDashboard() {
   const [activeTab, setActiveTab] = useState("Appointments");
-  const [darkMode, setDarkMode] = useState(
-    () => localStorage.getItem("darkMode") === "true"
-  );
+  const { darkMode, toggleDarkMode } = useDarkMode();
   const { currentUser, logout } = useContext(LoginContext);
   const navigate = useNavigate();
-
-  useEffect(() => {
-    document.body.classList.toggle("dark-mode", darkMode);
-    localStorage.setItem("darkMode", darkMode);
-  }, [darkMode]);
 
   function handleLogout() {
     logout();
@@ -68,13 +66,8 @@ export default function VeterinaryDashboard() {
       <header className="dashboard-header">
         <h2>Pawesome Retreat Inc. Veterinary Dashboard</h2>
         <div className="header-actions">
-          <span className="user-info">
-            {currentUser?.name || "Veterinary User"} (
-            {currentUser?.role || "Veterinary"})
-          </span>
-          <button className="toggle-btn" onClick={() => setDarkMode(!darkMode)}>
-            {darkMode ? "Light Mode" : "Dark Mode"}
-          </button>
+          <DarkModeToggle darkMode={darkMode} onToggle={toggleDarkMode} />
+          <span className="user-info">{currentUser?.name} ({currentUser?.role})</span>
           <button className="logout-btn" onClick={handleLogout}>
             Logout
           </button>

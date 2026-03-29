@@ -105,7 +105,9 @@ export function LoginProvider({ children }) {
 
       return {
         success: false,
-        error: firstValidationError || error.response?.data?.message || "Login failed",
+        error: validationErrors?.email?.[0] || 
+               validationErrors?.password?.[0] || 
+               "Invalid email or password. Please check your credentials and try again.",
       };
     }
   };

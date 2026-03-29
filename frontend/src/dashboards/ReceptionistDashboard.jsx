@@ -1,25 +1,18 @@
-import React, { useState, useEffect, useContext } from "react";
+import React, { useState, useContext } from "react";
 import "./ReceptionistDashboard.css";
 import "../styles/DashboardTheme.css";
+import "../styles/DarkModeTheme.css";
 import { useNavigate } from "react-router-dom";
-import { LoginContext } from "../context/LoginContext";
-
-// Import the three receptionist components
-import HotelBooking from "../components/receptionist/HotelBooking";
-import GroomingBooking from "../components/receptionist/GroomingBooking";
-import CustomerProfile from "../components/receptionist/CustomerProfile"; // ✅ updated
 import ReceptionistReport from "../components/receptionist/ReceptionistReport";
+import DarkModeToggle from "../components/DarkModeToggle";
+import { LoginContext } from "../context/LoginContext";
+import { useDarkMode } from "../context/DarkModeContext";
 
 function ReceptionistDashboard() {
   const { currentUser, logout } = useContext(LoginContext);
+  const { darkMode, toggleDarkMode } = useDarkMode();
   const [activeTab, setActiveTab] = useState("Hotel Booking");
-  const [darkMode, setDarkMode] = useState(() => localStorage.getItem("darkMode") === "true");
   const navigate = useNavigate();
-
-  useEffect(() => {
-    document.body.classList.toggle("dark-mode", darkMode);
-    localStorage.setItem("darkMode", darkMode);
-  }, [darkMode]);
 
   const handleLogout = () => {
     logout();
@@ -31,14 +24,13 @@ function ReceptionistDashboard() {
       <header className="dashboard-header">
         <h2>Pawesome Retreat Inc. Receptionist Dashboard</h2>
         <div className="header-actions">
+          <DarkModeToggle darkMode={darkMode} onToggle={toggleDarkMode} />
           <span className="user-info">
-            {currentUser?.name || "Receptionist User"} (
-            {currentUser?.role || "Receptionist"})
+            {currentUser?.name || "Receptionist User"} ({currentUser?.role || "Receptionist"})
           </span>
-          <button className="toggle-btn" onClick={() => setDarkMode(!darkMode)}>
-            {darkMode ? "Light Mode" : "Dark Mode"}
+          <button className="logout-btn" onClick={handleLogout}>
+            Logout
           </button>
-          <button className="logout-btn" onClick={handleLogout}>Logout</button>
         </div>
       </header>
 
@@ -62,19 +54,22 @@ function ReceptionistDashboard() {
         <main className="dashboard-content">
           {activeTab === "Hotel Booking" && (
             <section className="dashboard-section">
-              <HotelBooking />
+              <h3>Hotel Booking Management</h3>
+              <p>Manage pet hotel reservations and bookings.</p>
             </section>
           )}
 
           {activeTab === "Grooming Booking" && (
             <section className="dashboard-section">
-              <GroomingBooking />
+              <h3>Grooming Booking Management</h3>
+              <p>Manage pet grooming appointments and schedules.</p>
             </section>
           )}
 
           {activeTab === "Customer Profiles" && (
             <section className="dashboard-section">
-              <CustomerProfile />
+              <h3>Customer Profiles</h3>
+              <p>View and manage customer information and pet profiles.</p>
             </section>
           )}
 
