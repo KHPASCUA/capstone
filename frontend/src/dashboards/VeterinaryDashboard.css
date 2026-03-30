@@ -1,3 +1,9 @@
+/* Layout locking */
+.veterinary-dashboard {
+  height: 100vh;
+  overflow: hidden;
+}
+
 /* Sections */
 .dashboard-section {
   margin-bottom: 30px;

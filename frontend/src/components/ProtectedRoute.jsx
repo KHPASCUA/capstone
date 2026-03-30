@@ -10,7 +10,10 @@ function ProtectedRoute({ children, allowedRoles }) {
   }
 
   if (allowedRoles && !allowedRoles.includes(currentUser.role)) {
-    return <Navigate to="/dashboard" replace />;
+    const normalized = allowedRoles.map((r) => r.toLowerCase());
+    if (!normalized.includes((currentUser.role || "").toLowerCase())) {
+      return <Navigate to="/login" replace />;
+    }
   }
 
   return children;

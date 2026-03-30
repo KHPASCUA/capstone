@@ -1,0 +1,186 @@
+:root {
+  --shell-bg: #f8f9fb;
+  --shell-panel: #ffffff;
+  --shell-border: #e6e9f0;
+  --shell-text: #1f2d3d;
+  --shell-sub: #6b7280;
+}
+
+.rbac-frame {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--shell-bg);
+  color: var(--shell-text);
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+.rbac-sidebar {
+  background: var(--shell-panel);
+  border-right: 1px solid var(--shell-border);
+  padding: 20px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.rbac-logo-stack {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 1.1rem;
+}
+
+.rbac-logo-mark {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #ffb6c1, #ffdce5);
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  color: #c2415a;
+}
+
+.rbac-nav {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rbac-nav li button,
+.rbac-nav li {
+  width: 100%;
+  border: none;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 12px;
+  font-weight: 600;
+  color: #2f3a4b;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.rbac-nav li.active,
+.rbac-nav li button.active {
+  background: #ffeef2;
+  box-shadow: inset 0 0 0 1px #f6d7df;
+  color: #bf2450;
+}
+
+.rbac-nav .nav-icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 10px;
+  background: #f5f7fb;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  color: #606b7b;
+}
+
+.rbac-main {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  padding: 18px 22px 22px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.rbac-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  background: #fff;
+  border: 1px solid var(--shell-border);
+  border-radius: 12px;
+  padding: 14px 18px;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.05);
+}
+
+.rbac-topbar h1 {
+  margin: 0;
+  font-size: 1.8rem;
+}
+
+.rbac-topbar p {
+  margin: 4px 0 0;
+  color: var(--shell-sub);
+}
+
+.rbac-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.rbac-add-btn {
+  background: #92c9de;
+  color: #fff;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(102, 197, 198, 0.35);
+}
+
+.rbac-icon-bubble {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: #fff;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--shell-border);
+  color: #7a8291;
+}
+
+.rbac-profile-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px 6px 6px;
+  border-radius: 14px;
+  background: #fff;
+  border: 1px solid var(--shell-border);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.04);
+}
+
+.rbac-profile-avatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #ffd7e0, #ffeef3);
+  color: #c2415a;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+}
+
+.rbac-scroll {
+  flex: 1;
+  overflow-y: auto;
+  margin-top: 12px;
+  padding-right: 6px;
+}
+
+.rbac-logout {
+  margin-top: auto;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #ffd7e0;
+  border: 1px solid #f5c6d2;
+  cursor: pointer;
+  width: 100%;
+}

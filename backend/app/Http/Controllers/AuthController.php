@@ -14,11 +14,14 @@ use Illuminate\Validation\ValidationException;
 class AuthController extends Controller
 {
     private const ALLOWED_ROLES = [
-        'administrator',
-        'receptionist',
-        'cashier',
-        'veterinary',
-        'customer',
+        'administrator',       // System Administrator
+        'receptionist',        // Administrative Staff
+        'cashier',             // POS
+        'veterinary',          // Veterinarian
+        'customer',            // Pet Owner
+        'vet_assistant',       // Veterinary Assistant
+        'hotel_attendant',     // Pet Hotel Attendant
+        'owner_manager',       // Owner / Manager
     ];
 
     public function login(Request $request)

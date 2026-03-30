@@ -1,6 +1,8 @@
 /* ---------------- GENERAL DASHBOARD ---------------- */
 .customer-dashboard {
   font-family: "Segoe UI", Arial, sans-serif;
+  height: 100vh;
+  overflow: hidden;
 }
 
 .dashboard-header {

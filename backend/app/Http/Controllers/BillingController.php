@@ -47,7 +47,7 @@ class BillingController extends Controller
         if ($this->isCustomer($request)) {
             $validated['user_id'] = $this->currentUser($request)->id;
         } else {
-            abort_unless($this->hasRole($request, 'administrator', 'cashier'), 403, 'Forbidden.');
+            abort_unless($this->hasRole($request, 'administrator', 'cashier', 'receptionist', 'owner_manager'), 403, 'Forbidden.');
         }
 
         $billing = DB::transaction(function () use ($validated) {
@@ -95,7 +95,7 @@ class BillingController extends Controller
 
     public function update(Request $request, $id)
     {
-        abort_unless($this->hasRole($request, 'administrator', 'cashier'), 403, 'Forbidden.');
+        abort_unless($this->hasRole($request, 'administrator', 'cashier', 'owner_manager'), 403, 'Forbidden.');
 
         $billing = Billing::findOrFail($id);
         $validated = $request->validate([

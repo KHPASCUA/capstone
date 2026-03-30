@@ -8,7 +8,10 @@ function ReceiptPopup({
   total,
   transactionId,
   transactionDate,
-  onClose
+  customerName,
+  petName,
+  paymentMethod,
+  onClose,
 }) {
   const storeName = "Pawesome Retreat Inc.";
   const cashierName = "Cashier User";
@@ -18,34 +21,34 @@ function ReceiptPopup({
       <div className="receipt-box">
         <h3>{storeName}</h3>
         <p><strong>Cashier:</strong> {cashierName}</p>
+        <p><strong>Customer:</strong> {customerName}</p>
+        <p><strong>Pet:</strong> {petName}</p>
+        <p><strong>Payment:</strong> Cash</p>
         <p><strong>Transaction ID:</strong> {transactionId}</p>
-        <p><strong>Date:</strong> {transactionDate}</p>
+        <p><strong>Date:</strong> {new Date(transactionDate).toLocaleString()}</p>
 
-        {/* ✅ Totals first */}
         <div className="totals">
           <p>Subtotal: ₱{subtotal.toFixed(2)}</p>
           <p>Tax (8%): ₱{tax.toFixed(2)}</p>
           <p><strong>Total: ₱{total.toFixed(2)}</strong></p>
         </div>
 
-        {/* ✅ Order list at the bottom, no + / - */}
-        <h4>Current Order</h4>
+        <h4>Transaction summary</h4>
         <ul>
           {order.map((item, index) => (
             <li key={index}>
-              {item.name} - ₱{item.price} x {item.qty}
+              {item.name} - ₱{item.price.toFixed(2)} x {item.qty}
             </li>
           ))}
         </ul>
 
-        {/* Thank You Footer */}
         <div className="receipt-footer">
           <p>✨ Thank you for shopping at {storeName}! ✨</p>
         </div>
 
         <div className="receipt-actions">
           <button className="print-btn" onClick={() => window.print()}>
-            Print to PDF
+            Save / Print PDF
           </button>
           <button className="close-btn" onClick={onClose}>
             Close Receipt

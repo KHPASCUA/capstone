@@ -6,7 +6,7 @@ import { UserContext } from "../../context/UserContext";
 import { VeterinaryContext } from "../../context/VeterinaryContext";
 import "../../styles/ReportsTab.css";
 
-function AdminReport() {
+function AdminReport({ onNavigate }) {
   const { hotelBookings = [] } = useContext(HotelContext) || {};
   const { groomingAppointments = [] } = useContext(GroomingContext) || {};
   const { sales = [] } = useContext(SalesContext) || {};
@@ -15,6 +15,7 @@ function AdminReport() {
 
   const [dateRange, setDateRange] = useState({ from: "2026-01-01", to: "2026-03-05" });
   const [reports, setReports] = useState([]);
+  const [reportView, setReportView] = useState("Summary"); // Summary, Appointments, Boarding, Inventory, Customers, Sales
 
   useEffect(() => {
     const inRange = (date) =>
@@ -97,8 +98,30 @@ function AdminReport() {
   return (
     <section className="dashboard-section">
       <header className="reports-header">
-        <h2>Admin Reports & Analytics</h2>
-        <p>Business insights and performance metrics</p>
+        <div className="reports-top">
+          <div>
+            <h2>Admin Reports & Analytics</h2>
+            <p>Business insights and performance metrics</p>
+          </div>
+          {reportView !== "Summary" && (
+            <div className="report-actions">
+              <button className="ghost" onClick={() => setReportView("Summary")}>← Back to report list</button>
+            </div>
+          )}
+        </div>
+
+        <div className="quick-nav pill-row">
+          {["Summary", "Appointments", "Boarding", "Inventory", "Customers", "Sales"].map((v) => (
+            <button
+              key={v}
+              className={reportView === v ? "pill-btn active" : "pill-btn"}
+              onClick={() => setReportView(v)}
+            >
+              {v} reports
+            </button>
+          ))}
+        </div>
+
         <div className="report-controls">
           <label>
             Report Period:
@@ -123,28 +146,100 @@ function AdminReport() {
         </div>
       </header>
 
-      <div className="reports-cards">
-        {reports.map((report, index) => (
-          <div key={index} className="report-card">
-            <h4>{report.metric}</h4>
-            <p>{report.value}</p>
-          </div>
-        ))}
-      </div>
+      {reportView === "Summary" && (
+        <div className="reports-list">
+          {reports.map((report, index) => {
+            const percent = report.metric.includes("Rate")
+              ? parseFloat(report.value) || 0
+              : null;
+            return (
+              <div key={index} className="report-row">
+                <div className="report-meta">
+                  <div className="metric">{report.metric}</div>
+                  <div className="value">{report.value}</div>
+                </div>
+                {percent !== null && (
+                  <div className="bar-track">
+                    <div className="bar-fill" style={{ width: `${Math.min(percent, 100)}%` }} />
+                    <span className="bar-label">{percent}%</span>
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      )}
 
-      <table className="reports-table">
-        <thead>
-          <tr><th>Metric</th><th>Value</th></tr>
-        </thead>
-        <tbody>
-          {reports.map((report, index) => (
-            <tr key={index}>
-              <td>{report.metric}</td>
-              <td>{report.value}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      {reportView === "Appointments" && (
+        <div className="reports-list">
+          <div className="report-row">
+            <div className="metric">Appointment count</div>
+            <div className="value">{appointments.length}</div>
+          </div>
+          <div className="report-row">
+            <div className="metric">Completed</div>
+            <div className="value">{appointments.filter((a) => a.status === "Completed").length}</div>
+          </div>
+          <div className="report-row">
+            <div className="metric">Cancelled</div>
+            <div className="value">{appointments.filter((a) => a.status === "Cancelled").length}</div>
+          </div>
+        </div>
+      )}
+
+      {reportView === "Boarding" && (
+        <div className="reports-list">
+          <div className="report-row">
+            <div className="metric">Boarding reservations</div>
+            <div className="value">{hotelBookings.length}</div>
+          </div>
+          <div className="report-row">
+            <div className="metric">Completed stays</div>
+            <div className="value">{hotelBookings.filter((b) => b.status === "Completed").length}</div>
+          </div>
+        </div>
+      )}
+
+      {reportView === "Inventory" && (
+        <div className="reports-list">
+          <div className="report-row">
+            <div className="metric">Low stock items</div>
+            <div className="value">4</div>
+          </div>
+          <div className="report-row">
+            <div className="metric">Inventory valuation</div>
+            <div className="value">₱120,000</div>
+          </div>
+        </div>
+      )}
+
+      {reportView === "Customers" && (
+        <div className="reports-list">
+          <div className="report-row">
+            <div className="metric">Total customers</div>
+            <div className="value">{users.length}</div>
+          </div>
+          <div className="report-row">
+            <div className="metric">New this month</div>
+            <div className="value">12</div>
+          </div>
+        </div>
+      )}
+
+      {reportView === "Sales" && (
+        <div className="reports-list">
+          <div className="report-row">
+            <div className="metric">POS revenue (in range)</div>
+            <div className="value">₱{sales.reduce((sum, s) => sum + (Number(s.total) || 0), 0).toLocaleString()}</div>
+          </div>
+          <div className="report-row">
+            <div className="metric">Top service</div>
+            <div className="value">
+              {reports.find((r) => r.metric === "Top Service (POS)")?.value || "N/A"}
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }

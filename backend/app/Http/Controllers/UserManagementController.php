@@ -18,15 +18,23 @@ class UserManagementController extends Controller
 
     public function index()
     {
+        $actor = request()->user();
+        $query = User::query()->orderBy('id');
+
+        // Receptionists can only see customers
+        if ($actor?->role === 'receptionist') {
+            $query->where('role', 'customer');
+        }
+
         return response()->json(
-            User::orderBy('id')
-                ->get()
-                ->map(fn (User $user) => $this->formatUser($user))
+            $query->get()->map(fn (User $user) => $this->formatUser($user))
         );
     }
 
     public function store(Request $request)
     {
+        $actor = $request->user();
+
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'email' => 'required|email|max:255|unique:users,email',
@@ -34,6 +42,11 @@ class UserManagementController extends Controller
             'password' => 'required|string|min:8',
             'role' => ['required', Rule::in(self::ALLOWED_ROLES)],
         ]);
+
+        // Receptionists can only create customers
+        if ($actor?->role === 'receptionist') {
+            $validated['role'] = 'customer';
+        }
 
         $user = User::create($validated);
 

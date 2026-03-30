@@ -1,22 +1,18 @@
-import React, { useContext, useEffect, useState } from "react";
+import React, { useContext, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import "../styles/CashierDashboard.css";
-import "../styles/DashboardTheme.css";
-import POS from "../components/POS";
 import { LoginContext } from "../context/LoginContext";
+import POS from "../components/POS";
+import "../styles/CashierDashboard.css";
 
-function CashierDashboard() {
-  const [activeTab, setActiveTab] = useState("POS");
-  const [darkMode, setDarkMode] = useState(
-    () => localStorage.getItem("darkMode") === "true"
-  );
+const CashierDashboard = () => {
   const { currentUser, logout } = useContext(LoginContext);
   const navigate = useNavigate();
+  const [activeModule, setActiveModule] = useState("POS");
 
-  useEffect(() => {
-    document.body.classList.toggle("dark-mode", darkMode);
-    localStorage.setItem("darkMode", darkMode);
-  }, [darkMode]);
+  const modules = [
+    { key: "POS", label: "Point of Sale", icon: "🛒" },
+    { key: "Reports", label: "Receipt History", icon: "🧾" },
+  ];
 
   const handleLogout = () => {
     logout();
@@ -24,42 +20,57 @@ function CashierDashboard() {
   };
 
   return (
-    <div className="cashier-dashboard">
-      <header className="dashboard-header">
-        <h2>Pawesome Retreat Inc. Cashier Dashboard</h2>
-        <div className="header-actions">
-          <span className="user-info">
-            {currentUser?.name || "Cashier User"} ({currentUser?.role || "Cashier"})
-          </span>
-          <button className="toggle-btn" onClick={() => setDarkMode(!darkMode)}>
-            {darkMode ? "Light Mode" : "Dark Mode"}
-          </button>
-          <button className="logout-btn" onClick={handleLogout}>
-            Logout
-          </button>
+    <div className="cashier-frame">
+      <aside className="cashier-sidebar">
+        <div className="logo-stack">
+          <div className="logo-mark">P</div>
+          <div className="logo-text">Powesome</div>
         </div>
-      </header>
-
-      <div className="dashboard-shell">
-        <aside className="dashboard-sidebar">
-          <nav className="dashboard-nav">
-            <ul>
-              <li
-                className={activeTab === "POS" ? "active" : ""}
-                onClick={() => setActiveTab("POS")}
+        <ul className="cashier-nav">
+          {modules.map((m) => (
+            <li key={m.key}>
+              <button
+                className={activeModule === m.key ? "active" : ""}
+                onClick={() => setActiveModule(m.key)}
               >
-                POS
-              </li>
-            </ul>
-          </nav>
-        </aside>
+                <span className="nav-icon">{m.icon}</span>
+                {m.label}
+              </button>
+            </li>
+          ))}
+        </ul>
+        <button className="logout-btn full-width" onClick={handleLogout}>Logout</button>
+      </aside>
 
-        <main className="dashboard-content">
-          {activeTab === "POS" && <POS setActiveTab={setActiveTab} />}
-        </main>
+      <div className="cashier-main">
+        <header className="cashier-topbar">
+          <div>
+            <h1>Good morning, {currentUser?.name || "Cashier User"}</h1>
+            <p>Here&apos;s your dashboard overview.</p>
+          </div>
+          <div className="top-actions">
+            <button className="add-product">+ Add Product</button>
+            <div className="icon-bubble">🔔</div>
+            <div className="profile-chip">
+              <div className="profile-avatar">{(currentUser?.name || "C").charAt(0)}</div>
+              <div>
+                <strong>{currentUser?.name || "Cashier User"}</strong>
+                <span>{currentUser?.role || "Cashier"}</span>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <div className="cashier-scroll">
+          <POS
+            activeSection={activeModule}
+            onSectionChange={setActiveModule}
+            hideTabs
+          />
+        </div>
       </div>
     </div>
   );
-}
+};
 
 export default CashierDashboard;

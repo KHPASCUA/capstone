@@ -10,7 +10,10 @@ const CustomerProfile = () => {
     name: "",
     contact: "",
     email: "",
+    address: "",
     petCount: 0,
+    vaccination: "",
+    specialNotes: "",
     role: "Customer",
     status: "Pending",
     lastLogin: "N/A"
@@ -69,7 +72,10 @@ const CustomerProfile = () => {
           <input type="text" name="name" placeholder="Customer Name" value={newCustomer.name} onChange={handleChange} />
           <input type="text" name="contact" placeholder="Contact Number" value={newCustomer.contact} onChange={handleChange} />
           <input type="email" name="email" placeholder="Email Address" value={newCustomer.email} onChange={handleChange} />
+          <input type="text" name="address" placeholder="Address" value={newCustomer.address} onChange={handleChange} />
           <input type="number" name="petCount" placeholder="Number of Pets" value={newCustomer.petCount} onChange={handleChange} />
+          <input type="text" name="vaccination" placeholder="Vaccination Records" value={newCustomer.vaccination} onChange={handleChange} />
+          <input type="text" name="specialNotes" placeholder="Special handling / grooming notes" value={newCustomer.specialNotes} onChange={handleChange} />
           <select name="status" value={newCustomer.status} onChange={handleChange}>
             <option value="Pending">Pending (Wait for Approval)</option>
             <option value="Confirmed">Confirmed</option>
@@ -121,7 +127,10 @@ const CustomerProfile = () => {
                       <td>{c.name}</td>
                       <td>{c.contact}</td>
                       <td>{c.email}</td>
+                      <td>{c.address || "—"}</td>
                       <td>{c.petCount}</td>
+                      <td>{c.vaccination || "—"}</td>
+                      <td>{c.specialNotes || "—"}</td>
                       <td>{c.status}</td>
                       <td>{c.role}</td>
                       <td>{c.lastLogin}</td>

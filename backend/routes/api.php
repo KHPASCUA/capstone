@@ -34,22 +34,45 @@ Route::middleware('auth.api')->group(function () {
 
     Route::put('users/{user}', [UserManagementController::class, 'update']);
 
-    Route::middleware('role:administrator')->group(function () {
+    // User management
+    Route::middleware('role:administrator,owner_manager,receptionist')->group(function () {
         Route::get('users', [UserManagementController::class, 'index']);
         Route::post('users', [UserManagementController::class, 'store']);
+    });
+    Route::middleware('role:administrator,owner_manager')->group(function () {
         Route::delete('users/{user}', [UserManagementController::class, 'destroy']);
     });
 
-    Route::apiResource('pets', PetController::class);
-    Route::apiResource('appointments', AppointmentController::class);
-    Route::apiResource('reservations', ReservationController::class);
-    Route::apiResource('billings', BillingController::class);
+    // Pets: staff (admin, vet, assistant, receptionist) can CRUD; customers read own via controller logic
+    Route::middleware('role:administrator,veterinary,vet_assistant,receptionist,owner_manager')->group(function () {
+        Route::apiResource('pets', PetController::class);
+    });
+
+    // Appointments: admin, vet, vet assistant, receptionist
+    Route::middleware('role:administrator,veterinary,vet_assistant,receptionist,owner_manager')->group(function () {
+        Route::apiResource('appointments', AppointmentController::class);
+    });
+
+    // Boarding reservations: admin, receptionist, hotel attendant, owner manager
+    Route::middleware('role:administrator,receptionist,owner_manager')->group(function () {
+        Route::apiResource('reservations', ReservationController::class);
+    });
+    Route::middleware('role:hotel_attendant')->group(function () {
+        Route::apiResource('reservations', ReservationController::class)->only(['index', 'show', 'update']);
+    });
+
+    // Billings / POS: admin, cashier, receptionist, owner manager
+    Route::middleware('role:administrator,cashier,receptionist,owner_manager')->group(function () {
+        Route::apiResource('billings', BillingController::class);
+    });
 
     Route::get('medical-records', [MedicalRecordController::class, 'index']);
     Route::get('medical-records/{medical_record}', [MedicalRecordController::class, 'show']);
-    Route::middleware('role:administrator,veterinary')->group(function () {
+    Route::middleware('role:administrator,veterinary,vet_assistant')->group(function () {
         Route::post('medical-records', [MedicalRecordController::class, 'store']);
         Route::put('medical-records/{medical_record}', [MedicalRecordController::class, 'update']);
+    });
+    Route::middleware('role:administrator,veterinary')->group(function () {
         Route::delete('medical-records/{medical_record}', [MedicalRecordController::class, 'destroy']);
     });
 
@@ -57,7 +80,7 @@ Route::middleware('auth.api')->group(function () {
     Route::get('products/{product}', [ProductController::class, 'show']);
     Route::get('products/{product}/batches', [InventoryBatchController::class, 'index']);
 
-    Route::middleware('role:administrator')->group(function () {
+    Route::middleware('role:administrator,owner_manager')->group(function () {
         Route::post('products', [ProductController::class, 'store']);
         Route::put('products/{product}', [ProductController::class, 'update']);
         Route::delete('products/{product}', [ProductController::class, 'destroy']);

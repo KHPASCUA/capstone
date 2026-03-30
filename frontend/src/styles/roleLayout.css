@@ -1,0 +1,42 @@
+.role-shell {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.role-sidebar {
+  background: #fff;
+  border-right: 1px solid #e6e9f0;
+  padding: 16px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 100vh;
+  overflow-y: auto;
+}
+
+.role-main {
+  background: #f7f8fb;
+  height: 100vh;
+  overflow: hidden;
+  padding: 18px 22px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+}
+
+.role-fixed {
+  position: sticky;
+  top: 0;
+  background: #f7f8fb;
+  z-index: 5;
+}
+
+.role-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding-right: 6px;
+  padding-bottom: 16px;
+}

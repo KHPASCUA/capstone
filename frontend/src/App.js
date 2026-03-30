@@ -22,8 +22,11 @@ import AdminDashboard from "./dashboards/AdminDashboard";
 import ReceptionistDashboard from "./dashboards/ReceptionistDashboard";
 import CashierDashboard from "./dashboards/CashierDashboard";
 import VeterinaryDashboard from "./dashboards/VeterinaryDashboard";
+import OwnerDashboard from "./dashboards/OwnerDashboard";
+import HotelAttendantDashboard from "./dashboards/HotelAttendantDashboard";
 import CustomerDashboard from "./dashboards/CustomerDashboard";
 import { VeterinaryProvider } from "./context/VeterinaryContext";
+import Catalog from "./components/Catalog";
 
 function App() {
   return (
@@ -41,13 +44,22 @@ function App() {
                         <Route path="/" element={<Landing />} />
                         <Route path="/login" element={<LoginForm />} />
                         <Route path="/register" element={<RegisterForm />} />
+                        <Route path="/catalog" element={<Catalog />} />
 
                         {/* Protected Routes */}
                         <Route
                           path="/admin"
                           element={
-                            <ProtectedRoute allowedRoles={["Administrator"]}>
+                            <ProtectedRoute allowedRoles={["Administrator", "Owner Manager"]}>
                               <AdminDashboard />
+                            </ProtectedRoute>
+                          }
+                        />
+                        <Route
+                          path="/owner"
+                          element={
+                            <ProtectedRoute allowedRoles={["Owner Manager"]}>
+                              <OwnerDashboard />
                             </ProtectedRoute>
                           }
                         />
@@ -70,8 +82,16 @@ function App() {
                         <Route
                           path="/veterinary"
                           element={
-                            <ProtectedRoute allowedRoles={["Veterinary"]}>
+                            <ProtectedRoute allowedRoles={["Veterinary", "Vet Assistant"]}>
                               <VeterinaryDashboard />
+                            </ProtectedRoute>
+                          }
+                        />
+                        <Route
+                          path="/hotel"
+                          element={
+                            <ProtectedRoute allowedRoles={["Hotel Attendant"]}>
+                              <HotelAttendantDashboard />
                             </ProtectedRoute>
                           }
                         />

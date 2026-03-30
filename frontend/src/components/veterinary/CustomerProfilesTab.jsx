@@ -7,14 +7,16 @@ function CustomerProfilesTab() {
 
   const [viewCustomer, setViewCustomer] = useState(null);
   const [editCustomer, setEditCustomer] = useState(null);
-  const [editForm, setEditForm] = useState({ name: "", contact: "", pets: "" });
+  const [editForm, setEditForm] = useState({ name: "", contact: "", pets: "", vaccination: "", specialNotes: "" });
 
   function handleEditCustomer(customer) {
     setEditCustomer(customer);
     setEditForm({
       name: customer.name,
       contact: customer.contact,
-      pets: (customer.pets || []).map(p => p.name).join(", ")
+      pets: (customer.pets || []).map(p => p.name).join(", "),
+      vaccination: customer.vaccination || "",
+      specialNotes: customer.specialNotes || ""
     });
   }
 
@@ -26,6 +28,8 @@ function CustomerProfilesTab() {
         name: editForm.name,
         email: editCustomer.email,
         contact: editForm.contact,
+        vaccination: editForm.vaccination,
+        specialNotes: editForm.specialNotes,
         pets: editForm.pets.split(",").map(p => ({ name: p.trim() })).filter((pet) => pet.name)
       });
       setEditCustomer(null);

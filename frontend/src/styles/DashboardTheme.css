@@ -16,7 +16,8 @@ body {
   width: min(100%, 1680px);
   margin: 0 auto;
   padding: 28px 28px 32px;
-  min-height: 100vh;
+  height: 100vh;
+  overflow: hidden;
   box-sizing: border-box;
 }
 
@@ -29,6 +30,9 @@ body {
   padding: 20px 28px;
   border-radius: 14px;
   margin-bottom: 22px;
+  position: sticky;
+  top: 0;
+  z-index: 5;
 }
 
 .header-actions {
@@ -61,15 +65,22 @@ body {
   grid-template-columns: 240px minmax(0, 1fr);
   gap: 24px;
   align-items: start;
+  height: 100vh;
+  overflow: hidden;
 }
 
 .dashboard-sidebar {
   position: sticky;
   top: 28px;
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
 }
 
 .dashboard-content {
   min-width: 0;
+  height: 100%;
+  overflow-y: auto;
+  padding-right: 6px;
 }
 
 .dashboard-content > * {

@@ -2,16 +2,30 @@ import React, { useContext, useState } from "react";
 import { UserContext } from "../../context/UserContext";
 import "../../styles/UsersTab.css";
 import "../../styles/Modal.css";
+import "../../styles/RbacShell.css";
 
-function UsersTab() {
+const rolesList = ["Administrator", "Veterinary", "Receptionist", "Cashier", "Customer"];
+const statusList = ["Active", "Inactive"];
+
+function UsersTab({ searchTermProp, onSearchChange, showFilters = true }) {
   const { users = [], updateUser, deleteUser } = useContext(UserContext);
-  const [searchTerm, setSearchTerm] = useState("");
+  const [searchTermLocal, setSearchTermLocal] = useState("");
   const [roleFilter, setRoleFilter] = useState("All Roles");
   const [statusFilter, setStatusFilter] = useState("All Status");
   const [editingUser, setEditingUser] = useState(null);
   const [deletingUser, setDeletingUser] = useState(null);
   const [isSaving, setIsSaving] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
+
+  const searchTerm = (searchTermProp ?? searchTermLocal) || "";
+  const handleSearchChange = (value) => {
+    if (onSearchChange) {
+      onSearchChange(value);
+    }
+    if (searchTermProp === undefined) {
+      setSearchTermLocal(value);
+    }
+  };
 
   const filteredUsers = users.filter((user) => {
     const matchesSearch =
@@ -76,27 +90,29 @@ function UsersTab() {
         </div>
       </div>
 
-      <div className="user-filters">
-        <input
-          type="text"
-          placeholder="Search by name, email, or role..."
-          value={searchTerm}
-          onChange={(e) => setSearchTerm(e.target.value)}
-        />
-        <select value={roleFilter} onChange={(e) => setRoleFilter(e.target.value)}>
-          <option>All Roles</option>
-          <option>Administrator</option>
-          <option>Veterinary</option>
-          <option>Receptionist</option>
-          <option>Cashier</option>
-          <option>Customer</option>
-        </select>
-        <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)}>
-          <option>All Status</option>
-          <option>Active</option>
-          <option>Inactive</option>
-        </select>
-      </div>
+      {showFilters && (
+        <div className="user-filters">
+          <input
+            type="text"
+            placeholder="Search by name, email, or role..."
+            value={searchTerm}
+            onChange={(e) => handleSearchChange(e.target.value)}
+          />
+          <select value={roleFilter} onChange={(e) => setRoleFilter(e.target.value)}>
+            <option>All Roles</option>
+            <option>Administrator</option>
+            <option>Veterinary</option>
+            <option>Receptionist</option>
+            <option>Cashier</option>
+            <option>Customer</option>
+          </select>
+          <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)}>
+            <option>All Status</option>
+            <option>Active</option>
+            <option>Inactive</option>
+          </select>
+        </div>
+      )}
 
       <table className="user-table">
         <thead>
@@ -134,49 +150,63 @@ function UsersTab() {
       {editingUser && (
         <div className="modal">
           <div className="modal-content">
-            <h4>Edit User</h4>
-            <label>Name</label>
-            <input
-              type="text"
-              value={editingUser.name || ""}
-              onChange={(e) => setEditingUser({ ...editingUser, name: e.target.value })}
-            />
-            <label>Email</label>
-            <input
-              type="email"
-              value={editingUser.email || ""}
-              onChange={(e) => setEditingUser({ ...editingUser, email: e.target.value })}
-            />
-            <label>Phone</label>
-            <input
-              type="text"
-              value={editingUser.phone || ""}
-              onChange={(e) => setEditingUser({ ...editingUser, phone: e.target.value })}
-            />
-            <label>Role</label>
-            <select
-              value={editingUser.role || "Customer"}
-              onChange={(e) => setEditingUser({ ...editingUser, role: e.target.value })}
-            >
-              <option>Administrator</option>
-              <option>Veterinary</option>
-              <option>Receptionist</option>
-              <option>Cashier</option>
-              <option>Customer</option>
-            </select>
-            <label>Status</label>
-            <select
-              value={editingUser.status || "Active"}
-              onChange={(e) => setEditingUser({ ...editingUser, status: e.target.value })}
-            >
-              <option>Active</option>
-              <option>Inactive</option>
-            </select>
+            <div className="modal-header">
+              <h4>Edit User</h4>
+              <button className="close-btn" onClick={() => setEditingUser(null)}>×</button>
+            </div>
+            <div className="grid-two-col">
+              <div className="form-group">
+                <label>Name</label>
+                <input
+                  type="text"
+                  value={editingUser.name || ""}
+                  onChange={(e) => setEditingUser({ ...editingUser, name: e.target.value })}
+                />
+              </div>
+              <div className="form-group">
+                <label>Email</label>
+                <input
+                  type="email"
+                  value={editingUser.email || ""}
+                  onChange={(e) => setEditingUser({ ...editingUser, email: e.target.value })}
+                />
+              </div>
+              <div className="form-group">
+                <label>Phone</label>
+                <input
+                  type="text"
+                  value={editingUser.phone || ""}
+                  onChange={(e) => setEditingUser({ ...editingUser, phone: e.target.value })}
+                />
+              </div>
+              <div className="form-group">
+                <label>Role</label>
+                <select
+                  value={editingUser.role || "Customer"}
+                  onChange={(e) => setEditingUser({ ...editingUser, role: e.target.value })}
+                >
+                  {rolesList.map((r) => (
+                    <option key={r}>{r}</option>
+                  ))}
+                </select>
+              </div>
+              <div className="form-group">
+                <label>Status</label>
+                <select
+                  value={editingUser.status || "Active"}
+                  onChange={(e) => setEditingUser({ ...editingUser, status: e.target.value })}
+                >
+                  {statusList.map((s) => (
+                    <option key={s}>{s}</option>
+                  ))}
+                </select>
+              </div>
+            </div>
             <div className="modal-actions">
-              <button onClick={handleSave} disabled={isSaving}>
+              <button className="primary-btn" onClick={handleSave} disabled={isSaving}>
                 {isSaving ? "Saving..." : "Save"}
               </button>
-              <button onClick={() => setEditingUser(null)} disabled={isSaving}>Cancel</button>
+              <button className="ghost-btn" onClick={() => setEditingUser(null)} disabled={isSaving}>Cancel</button>
             </div>
           </div>
         </div>

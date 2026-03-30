@@ -62,6 +62,9 @@ class MedicalRecordController extends Controller
 
     public function destroy($id)
     {
+        if (request()->user()?->role === 'vet_assistant') {
+            return response()->json(['message' => 'Forbidden.'], 403);
+        }
         MedicalRecord::destroy($id);
         return response()->json(null, 204);
     }

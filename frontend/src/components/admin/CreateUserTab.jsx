@@ -2,6 +2,15 @@ import React, { useContext, useState } from "react";
 import { UserContext } from "../../context/UserContext";
 import "../../styles/CreateUserTab.css";
 import "../../styles/Modal.css";
+import "../../styles/RbacShell.css";
+
+const roleOptions = [
+  { value: "customer", label: "Customer" },
+  { value: "veterinary", label: "Veterinary" },
+  { value: "receptionist", label: "Receptionist" },
+  { value: "cashier", label: "Cashier" },
+  { value: "administrator", label: "Administrator" },
+];
 
 function CreateUserTab() {
   const { addUser } = useContext(UserContext);
@@ -13,7 +22,9 @@ function CreateUserTab() {
     phone: "",
     role: "customer",
     password: "",
+    confirm: "",
   });
+  const [showPassword, setShowPassword] = useState(false);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -28,6 +39,7 @@ function CreateUserTab() {
         phone: "",
         role: "customer",
         password: "",
+        confirm: "",
       });
     } catch (error) {
       const validationErrors = error.response?.data?.errors;
@@ -43,62 +55,111 @@ function CreateUserTab() {
 
   return (
     <section className="dashboard-section">
-      <h3>Create New User</h3>
-      <button className="create-btn" onClick={() => setShowModal(true)}>+ Add User</button>
+      <div className="section-header">
+        <div>
+          <h3>Create New User</h3>
+          <p>Provision an account with proper role access.</p>
+        </div>
+        <button className="add-btn" onClick={() => setShowModal(true)}>+ Add User</button>
+      </div>
 
       {showModal && (
         <div className="modal">
-          <div className="modal-content">
-            <h4>Create User</h4>
-            <form onSubmit={handleSubmit} className="create-user-form">
-              <label>Name</label>
-              <input
-                type="text"
-                value={newUser.name}
-                onChange={(e) => setNewUser({ ...newUser, name: e.target.value })}
-                required
-              />
+          <div className="modal-content wide">
+            <div className="modal-header">
+              <h4>Create User</h4>
+              <button className="close-btn subtle" onClick={() => setShowModal(false)} aria-label="Close">×</button>
+            </div>
+            <form onSubmit={handleSubmit} className="create-user-form grid-two-col">
+              <div className="form-group">
+                <label>Name</label>
+                <input
+                  type="text"
+                  value={newUser.name}
+                  onChange={(e) => setNewUser({ ...newUser, name: e.target.value })}
+                  required
+                />
+              </div>
 
-              <label>Email</label>
-              <input
-                type="email"
-                value={newUser.email}
-                onChange={(e) => setNewUser({ ...newUser, email: e.target.value })}
-                required
-              />
+              <div className="form-group">
+                <label>Email</label>
+                <input
+                  type="email"
+                  value={newUser.email}
+                  onChange={(e) => setNewUser({ ...newUser, email: e.target.value })}
+                  required
+                />
+              </div>
 
-              <label>Phone</label>
-              <input
-                type="text"
-                value={newUser.phone}
-                onChange={(e) => setNewUser({ ...newUser, phone: e.target.value })}
-              />
+              <div className="form-group">
+                <label>Phone</label>
+                <input
+                  type="text"
+                  value={newUser.phone}
+                  onChange={(e) => setNewUser({ ...newUser, phone: e.target.value })}
+                />
+              </div>
 
-              <label>Role</label>
-              <select
-                value={newUser.role}
-                onChange={(e) => setNewUser({ ...newUser, role: e.target.value })}
-              >
-                <option value="customer">Customer</option>
-                <option value="veterinary">Veterinary</option>
-                <option value="receptionist">Receptionist</option>
-                <option value="cashier">Cashier</option>
-                <option value="administrator">Administrator</option>
-              </select>
+              <div className="form-group">
+                <label>Role</label>
+                <select
+                  value={newUser.role}
+                  onChange={(e) => setNewUser({ ...newUser, role: e.target.value })}
+                >
+                  {roleOptions.map((r) => (
+                    <option key={r.value} value={r.value}>{r.label}</option>
+                  ))}
+                </select>
+              </div>
 
-              <label>Password</label>
-              <input
-                type="password"
-                value={newUser.password}
-                onChange={(e) => setNewUser({ ...newUser, password: e.target.value })}
-                required
-              />
+              <div className="form-group full">
+                <label>Password</label>
+                <div className="pass-wrap">
+                  <input
+                    type={showPassword ? "text" : "password"}
+                    value={newUser.password}
+                    onChange={(e) => setNewUser({ ...newUser, password: e.target.value })}
+                    required
+                  />
+                </div>
+                <p className="hint">Use at least 8 characters with upper, lower, number.</p>
+              </div>
 
-              <div className="modal-actions">
-                <button type="submit" disabled={isSubmitting}>
-                  {isSubmitting ? "Creating..." : "Create"}
+              <div className="form-group full">
+                <label>Confirm Password</label>
+                <div className="pass-wrap">
+                  <input
+                    type={showPassword ? "text" : "password"}
+                    value={newUser.confirm}
+                    onChange={(e) => setNewUser({ ...newUser, confirm: e.target.value })}
+                    required
+                  />
+                </div>
+                {newUser.confirm && newUser.confirm !== newUser.password && (
+                  <p className="hint error">Passwords do not match.</p>
+                )}
+              </div>
+
+              <div className="pass-toggle">
+                <button
+                  type="button"
+                  className="ghost-btn subtle"
+                  onClick={() => setShowPassword(!showPassword)}
+                  aria-label={showPassword ? "Hide password" : "Show password"}
+                >
+                  {showPassword ? "Hide passwords" : "Show passwords"}
                 </button>
-                <button type="button" onClick={() => setShowModal(false)}>Cancel</button>
+              </div>
+
+              <div className="modal-actions full">
+                <button
+                  type="submit"
+                  className="primary-btn"
+                  disabled={isSubmitting || !newUser.password || newUser.password !== newUser.confirm}
+                >
+                  {isSubmitting ? "Creating..." : "Create Account"}
+                </button>
+                <button type="button" className="ghost-btn" onClick={() => setShowModal(false)}>Cancel</button>
               </div>
             </form>
           </div>

@@ -22,6 +22,12 @@ class DatabaseSeeder extends Seeder
             'role' => 'administrator',
         ]);
 
+        $owner = User::factory()->create([
+            'name' => 'Owner Manager',
+            'email' => 'owner@example.com',
+            'role' => 'owner_manager',
+        ]);
+
         $receptionist = User::factory()->create([
             'name' => 'Receptionist User',
             'email' => 'receptionist@example.com',
@@ -32,6 +38,18 @@ class DatabaseSeeder extends Seeder
             'name' => 'Veterinary User',
             'email' => 'vet@example.com',
             'role' => 'veterinary',
+        ]);
+
+        $vetAssistant = User::factory()->create([
+            'name' => 'Vet Assistant',
+            'email' => 'vetassistant@example.com',
+            'role' => 'vet_assistant',
+        ]);
+
+        $hotelAttendant = User::factory()->create([
+            'name' => 'Hotel Attendant',
+            'email' => 'hotel@example.com',
+            'role' => 'hotel_attendant',
         ]);
 
         $cashier = User::factory()->create([
